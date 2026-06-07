@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromecast Screensaver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="background-container">
+        <div id="bg-1" class="bg-slide active"></div>
+        <div id="bg-2" class="bg-slide"></div>
+    </div>
+    
+    <div class="overlay"></div>
+    
+    <div class="clock-weather-container">
+        <div class="weather-info" id="weather-display" style="display: none;">
+            <span id="weather-temp">--°</span>
+            <span id="weather-icon">☁</span>
+        </div>
+        <div class="time-display" id="time-display">--:--</div>
+    </div>
+    
+    <div class="settings-trigger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+    </div>
+
+    <div class="settings-modal" id="settings-modal">
+        <div class="settings-content">
+            <button class="close-btn" id="close-settings">&times;</button>
+            <h2>Settings</h2>
+            
+            <div class="setting-group">
+                <label for="timezone-select">Timezone</label>
+                <select id="timezone-select">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            
+            <div class="setting-group">
+                <label for="address-input">Weather Address (City/Location)</label>
+                <div class="input-with-button">
+                    <input type="text" id="address-input" placeholder="e.g. Seoul, South Korea">
+                    <button id="update-weather-btn">Update</button>
+                </div>
+                <small id="weather-status"></small>
+            </div>
+            
+            <div class="setting-group">
+                <label for="weather-interval-select">Weather Refresh Interval</label>
+                <select id="weather-interval-select">
+                    <option value="0">Manual only</option>
+                    <option value="10">Every 10 minutes</option>
+                    <option value="30">Every 30 minutes</option>
+                    <option value="60" selected>Every 1 hour</option>
+                    <option value="180">Every 3 hours</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="time-size-select">Time Font Size (1-5)</label>
+                <input type="range" id="time-size-select" min="1" max="5" value="3" step="1">
+            </div>
+
+            <div class="setting-group">
+                <label for="font-upload">Custom Font (.ttf)</label>
+                <input type="file" id="font-upload" accept=".ttf,.otf,.woff,.woff2">
+            </div>
+
+            <div class="setting-group">
+                <label for="photo-upload">Background Photos</label>
+                <input type="file" id="photo-upload" accept="image/*" multiple>
+                <div class="photo-preview" id="photo-preview-container"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
